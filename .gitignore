@@ -1,0 +1,7 @@
+.cache/
+.config/
+.dotnet/
+wget-log*
+.wget-hsts
+*.tar.bz2
+*.tar.xz

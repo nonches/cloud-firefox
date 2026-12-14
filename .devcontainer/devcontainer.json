@@ -1,28 +1,30 @@
 {
   "name": "Cloud Firefox VPS",
-  "image": "ubuntu:22.04",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-22.04",
   "features": {
     "ghcr.io/devcontainers/features/desktop-lite:1": {
       "version": "latest",
       "password": "code space"
     }
   },
+  "runArgs": ["--shm-size=2g"],
   "containerEnv": {
     "VNC_RESOLUTION": "1280x720",
-    "VNC_COLORDPT": "8"
+    "VNC_COLORDPT": "24"
   },
-  "postCreateCommand": "apt-get update && apt-get install -y sudo wget libdbus-glib-1-2 libgtk-3-0 libasound2 && wget -O firefox.tar.bz2 'https://mozilla.org' && tar xjf firefox.tar.bz2 -C /opt/ && ln -sf /opt/firefox/firefox /usr/bin/firefox-esr && mkdir -p /home/vscode/.config/xfce4/autostart && echo -e '[Desktop Entry]\\nType=Application\\nExec=firefox-esr --no-sandbox\\n' > /home/vscode/.config/xfce4/autostart/firefox.desktop",
+  "onCreateCommand": "bash .devcontainer/setup.sh",
+  "postStartCommand": "nohup bash .devcontainer/start-firefox.sh > /tmp/start-firefox.log 2>&1 &",
   "forwardPorts": [6080],
   "portsAttributes": {
     "6080": {
       "label": "Firefox Desktop",
       "onAutoForward": "openBrowser",
-      "visibility": "public"
+      "visibility": "private"
     }
   },
   "remoteEnv": {
     "DISPLAY": ":1",
-    "MOZ_FAKE_NO_SANDBOX": "1"
+    "MOZ_DISABLE_CONTENT_SANDBOX": "1"
   },
   "remoteUser": "vscode"
 }
