@@ -13,7 +13,7 @@
     "VNC_COLORDPT": "24"
   },
   "onCreateCommand": "bash .devcontainer/setup.sh",
-  "postStartCommand": "nohup bash .devcontainer/start-firefox.sh > /tmp/start-firefox.log 2>&1 &",
+  "postStartCommand": "bash .devcontainer/start-firefox.sh",
   "forwardPorts": [6080],
   "portsAttributes": {
     "6080": {
