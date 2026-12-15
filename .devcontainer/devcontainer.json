@@ -1,25 +1,18 @@
 {
-  "name": "Cloud Firefox VPS",
+  "name": "Cloud Firefox (KasmVNC)",
   "image": "mcr.microsoft.com/devcontainers/base:ubuntu-22.04",
-  "features": {
-    "ghcr.io/devcontainers/features/desktop-lite:1": {
-      "version": "latest",
-      "password": "code space"
-    }
-  },
   "runArgs": ["--shm-size=2g"],
   "containerEnv": {
-    "VNC_RESOLUTION": "1280x720",
-    "VNC_COLORDPT": "24"
+    "VNC_RESOLUTION": "1280x720"
   },
   "onCreateCommand": "bash .devcontainer/setup.sh",
-  "postStartCommand": "nohup bash .devcontainer/start-firefox.sh > /tmp/start-firefox.log 2>&1 &",
-  "forwardPorts": [6080],
+  "postStartCommand": "bash .devcontainer/start-desktop.sh",
+  "forwardPorts": [6901],
   "portsAttributes": {
-    "6080": {
-      "label": "Firefox Desktop",
+    "6901": {
+      "label": "Firefox Desktop (KasmVNC)",
       "onAutoForward": "openBrowser",
-      "visibility": "private"
+      "protocol": "http"
     }
   },
   "remoteEnv": {
